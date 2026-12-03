@@ -2,6 +2,7 @@
 
 - driver: un navegador nuevo por test (los tests no dependen entre si).
 - logged_in_driver: navegador ya logueado con standard_user.
+- api_client: cliente HTTP para las pruebas de API.
 - Hook de reporte: si un test de UI falla, guarda una captura y la incrusta
   en el reporte HTML.
 """
@@ -11,6 +12,7 @@ import pytest
 
 from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
+from utils.api_client import ApiClient
 from utils.config import BASE_URL, BROWSER, HEADLESS
 from utils.driver_factory import create_driver
 from utils.logger import get_logger
@@ -41,6 +43,17 @@ def logged_in_driver(driver):
     login_page.login(VALID_USER, VALID_PASSWORD)
     assert InventoryPage(driver).is_loaded(), "No se pudo iniciar sesion en la precondicion"
     return driver
+
+
+# --------------------------------------------------------------- fixtures API
+
+@pytest.fixture
+def api_client(request):
+    logger.info("===== Inicio: %s =====", request.node.name)
+    client = ApiClient()
+    yield client
+    client.close()
+    logger.info("===== Fin: %s =====", request.node.name)
 
 
 # ------------------------------------------------- captura en tests fallidos

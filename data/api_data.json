@@ -1,0 +1,18 @@
+{
+  "posts_a_crear": [
+    {
+      "case_id": "post_simple",
+      "title": "Framework de automatizacion",
+      "body": "Post creado desde las pruebas de API con Requests",
+      "userId": 1
+    },
+    {
+      "case_id": "post_con_acentos",
+      "title": "Prueba con acentos: canción, año, pingüino",
+      "body": "Verifica que la API devuelva el texto sin alterarlo",
+      "userId": 7
+    }
+  ],
+  "usuarios_existentes": [1, 5, 10],
+  "recursos_inexistentes": ["posts/0", "posts/9999", "users/9999"]
+}
