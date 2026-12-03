@@ -56,6 +56,7 @@ class InventoryPage(BasePage):
 
     def go_to_cart(self):
         self.click(self.CART_LINK)
+        self.wait_for_url("cart.html")
 
     def logout(self):
         self.logger.info("Cerrando sesion")
