@@ -1,0 +1,40 @@
+name: Pruebas automatizadas
+
+# Corre la suite en cada push y en cada pull request, y tambien a mano.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      # ubuntu-latest ya trae Google Chrome; Selenium Manager baja el driver.
+      - name: Ejecutar pruebas
+        env:
+          HEADLESS: "true"
+        run: pytest
+
+      - name: Guardar reporte, capturas y logs como artefactos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-pruebas
+          path: |
+            reports/
+            screenshots/
+            logs/
+          if-no-files-found: ignore
