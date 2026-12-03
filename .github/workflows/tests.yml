@@ -30,7 +30,7 @@ jobs:
 
       - name: Guardar reporte, capturas y logs como artefactos
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: resultados-pruebas
           path: |
