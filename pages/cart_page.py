@@ -24,3 +24,4 @@ class CartPage(BasePage):
 
     def go_to_checkout(self):
         self.click(self.CHECKOUT_BUTTON)
+        self.wait_for_url("checkout-step-one.html")
