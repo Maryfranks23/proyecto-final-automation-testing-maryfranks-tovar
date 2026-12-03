@@ -1,6 +1,6 @@
 # Proyecto Final — Framework de Automatización de Pruebas
 
-![Pruebas automatizadas](https://github.com/marygfranks23/proyecto-final-automation-testing-maryfranks-tovar/actions/workflows/tests.yml/badge.svg)
+![Pruebas automatizadas](https://github.com/Maryfranks23/proyecto-final-automation-testing-maryfranks-tovar/actions/workflows/tests.yml/badge.svg)
 
 ## Propósito
 
@@ -66,7 +66,7 @@ Las pruebas no interactúan directamente con Selenium: llaman a métodos de las 
 Requisitos: Python 3.10 o superior, Git y Google Chrome.
 
 ```bash
-git clone https://github.com/marygfranks23/proyecto-final-automation-testing-maryfranks-tovar.git
+git clone https://github.com/Maryfranks23/proyecto-final-automation-testing-maryfranks-tovar.git
 cd proyecto-final-automation-testing-maryfranks-tovar
 
 python -m venv .venv
