@@ -1,0 +1,41 @@
+{
+  "compras_validas": [
+    {
+      "case_id": "un_producto",
+      "products": ["Sauce Labs Backpack"],
+      "first_name": "Ana",
+      "last_name": "Perez",
+      "postal_code": "1425"
+    },
+    {
+      "case_id": "tres_productos",
+      "products": ["Sauce Labs Bike Light", "Sauce Labs Bolt T-Shirt", "Sauce Labs Onesie"],
+      "first_name": "Juan",
+      "last_name": "Gomez",
+      "postal_code": "5000"
+    }
+  ],
+  "datos_incompletos": [
+    {
+      "case_id": "sin_nombre",
+      "first_name": "",
+      "last_name": "Perez",
+      "postal_code": "1425",
+      "expected_error": "Error: First Name is required"
+    },
+    {
+      "case_id": "sin_apellido",
+      "first_name": "Ana",
+      "last_name": "",
+      "postal_code": "1425",
+      "expected_error": "Error: Last Name is required"
+    },
+    {
+      "case_id": "sin_codigo_postal",
+      "first_name": "Ana",
+      "last_name": "Perez",
+      "postal_code": "",
+      "expected_error": "Error: Postal Code is required"
+    }
+  ]
+}
